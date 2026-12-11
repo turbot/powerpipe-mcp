@@ -1,4 +1,4 @@
-import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { PowerpipeTool } from "../types/index.js";
 import { formatCommandError } from "../utils/command.js";
 import { logger } from "../services/logger.js";
 import https from 'https';
@@ -92,7 +92,7 @@ function fetchDocs(element: string): Promise<string> {
   });
 }
 
-export const tool: Tool = {
+export const tool: PowerpipeTool = {
   name: "powerpipe_docs_hcl",
   description: "Provides detailed documentation and examples for writing Powerpipe HCL configurations. Use this tool to understand the syntax and options available for each element type (benchmarks, controls, queries, etc). Essential reference when writing or modifying Powerpipe mod files.",
   inputSchema: {
