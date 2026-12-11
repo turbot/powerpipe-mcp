@@ -1,0 +1,45 @@
+{
+  "warm": "npm ci",
+  "warmProbe": "node_modules/.package-lock.json",
+  "platforms": [
+    "darwin",
+    "linux"
+  ],
+  "tools": [
+    "node"
+  ],
+  "secrets": {},
+  "merge": {
+    "personPaths": [
+      ".github/**",
+      ".claude/**",
+      "CLAUDE.md",
+      ".epics/*/epic.md",
+      ".epics/*/decisions.md",
+      ".epics/*/design/**"
+    ]
+  },
+  "releasePr": {
+    "workflow": "shipyard-release.yml",
+    "base": "main",
+    "via": "router",
+    "autoMerge": true
+  },
+  "releasePrep": {
+    "via": "router"
+  },
+  "chores": {
+    "security-audit": {
+      "when": "mon week 3",
+      "areas": [
+        "powerpipe CLI calls (src/utils/command.ts, src/utils/powerpipe.ts, src/utils/powerpipe_run.ts)",
+        "benchmark, control, dashboard and detection runs (src/tools/powerpipe_*_run.ts)",
+        "mod location and config (src/services/config.ts, src/tools/powerpipe_mod_location.ts)",
+        "server start-up, resources and prompts (src/index.ts, src/resources, src/prompts)"
+      ]
+    },
+    "secret-scan": {
+      "off": true
+    }
+  }
+}
