@@ -1,0 +1,43 @@
+# .claude/fleet/gates.yml — what a change to powerpipe-mcp must run and show before its PR counts as done.
+#
+# `fleet gates owed` reads this file and the diff, matches the changed paths to the kinds
+# below, and lists every check, proof and skill those kinds owe.
+#
+# The repo is one TypeScript package (src/**) built with tsc into dist/. Each check below
+# passed on a clean checkout after `npm ci`.
+#
+# Left out, and why:
+# - No test check: package.json has no `test` script and the repo has no test files yet.
+#   A code change owes a test (show: [test]), so the first one brings a runner; add its
+#   check here then.
+# - No lint check: the repo has no lint script or linter config.
+# - No smoke run of the server: every tool shells out to the `powerpipe` CLI, which runs
+#   queries through the machine's own database connections, and one tool reads docs from
+#   GitHub. Both reach something live, so they sit in never_run below.
+
+never_run:
+  - npm publish          # publishes @turbot/powerpipe-mcp to the public npm registry
+  - npm start            # starts the MCP server, whose tools run the machine's powerpipe CLI
+  - npm run start        # the same, by its long name
+  - node dist/index.js   # the same, without npm
+  - powerpipe            # runs benchmarks, controls, detections and queries against live connections
+
+checks:
+  typecheck: {run: "npx tsc --noEmit", cost: 1, inputs: ["src/**", "tsconfig.json"]}
+  build:     {run: "npm run build", cost: 1, inputs: ["src/**", "tsconfig.json"]}   # tsc into dist/, then marks dist/index.js executable
+
+kinds:
+  code:
+    paths: ["src/**"]
+    checks: [typecheck, build]
+    show: [test]         # a test for the change, happy and unhappy path
+  config:
+    paths: ["package.json", "package-lock.json", "tsconfig.json"]
+    checks: [typecheck, build]
+    show: [output]       # the build's output at the new dependencies or compiler settings
+  docs:
+    paths: ["**/*.md", "LICENSE", ".gitignore", ".claude/**"]
+    show: [none]
+  other:                 # a new top-level path no kind claims still owes the build
+    checks: [typecheck, build]
+    show: [output]
