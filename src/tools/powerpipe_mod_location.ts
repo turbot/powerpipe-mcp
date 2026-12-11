@@ -1,4 +1,4 @@
-import { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
 import { formatCommandError, formatResult } from "../utils/command.js";
 import * as path from 'path';
@@ -23,7 +23,7 @@ function validateParams(args: unknown): ValidationResult {
   return params;
 }
 
-export const tool: Tool = {
+export const tool: PowerpipeTool = {
   name: "powerpipe_mod_location",
   description: "Sets up or displays the working directory for Powerpipe mods, which must be configured before using any other Powerpipe tools. This is a critical first step - you must set the mod location to the directory containing your Powerpipe mod files before running benchmarks, controls, or other operations.",
   inputSchema: {
