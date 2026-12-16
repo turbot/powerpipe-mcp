@@ -1,3 +1,9 @@
+## [0.2.1] - 2026-12-16
+
+### Security
+
+- Each tool runs the Powerpipe CLI with an argument list instead of a shell command line, and refuses a qualified name that is not a valid resource name. (#24)
+
 ## [0.2.0] - 2026-12-16
 
 ### Before you upgrade
