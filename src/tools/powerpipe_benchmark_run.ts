@@ -1,7 +1,7 @@
 import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
-import { executeCommand, formatResult } from "../utils/command.js";
-import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
+import { executeCommand, formatCommand, formatResult } from "../utils/command.js";
+import { buildPowerpipeCommand, getPowerpipeEnv, QUALIFIED_NAME_PATTERN } from "../utils/powerpipe.js";
 import { handlePowerpipeRunOutput } from "../utils/powerpipe_run.js";
 import { logger } from "../services/logger.js";
 
@@ -30,6 +30,7 @@ export const tool: PowerpipeTool = {
     properties: {
       qualified_name: {
         type: "string",
+        pattern: QUALIFIED_NAME_PATTERN,
         description: "The qualified name of the benchmark to run"
       }
     },
@@ -40,15 +41,15 @@ export const tool: PowerpipeTool = {
     const params = validateParams(args);
     const config = ConfigurationService.getInstance();
     const modDirectory = config.getModLocation();
-    const cmd = buildPowerpipeCommand(`benchmark run ${params.qualified_name}`, modDirectory, { output: 'json' });
+    const cmd = buildPowerpipeCommand(['benchmark', 'run'], modDirectory, { output: 'json', qualifiedName: params.qualified_name });
     const env = getPowerpipeEnv(modDirectory);
 
     try {
       const output = executeCommand(cmd, { env });
       const result = JSON.parse(output);
-      return formatResult({ result }, cmd);
+      return formatResult({ result }, formatCommand(cmd));
     } catch (error) {
-      return handlePowerpipeRunOutput(error, cmd);
+      return handlePowerpipeRunOutput(error, formatCommand(cmd));
     }
   }
 }; 

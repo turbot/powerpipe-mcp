@@ -1,6 +1,6 @@
 import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
-import { executeCommand, formatCommandError, formatResult } from "../utils/command.js";
+import { executeCommand, formatCommand, formatCommandError, formatResult } from "../utils/command.js";
 import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
 import { logger } from "../services/logger.js";
 
@@ -35,15 +35,15 @@ export const tool: PowerpipeTool = {
   handler: async () => {
     const config = ConfigurationService.getInstance();
     const modDirectory = config.getModLocation();
-    const cmd = buildPowerpipeCommand('variable list', modDirectory, { output: 'json' });
+    const cmd = buildPowerpipeCommand(['variable', 'list'], modDirectory, { output: 'json' });
     const env = getPowerpipeEnv(modDirectory);
 
     try {
       const output = executeCommand(cmd, { env });
       const variables = parseVariables(output);
-      return formatResult({ variables }, cmd);
+      return formatResult({ variables }, formatCommand(cmd));
     } catch (error) {
-      return formatCommandError(error, cmd);
+      return formatCommandError(error, formatCommand(cmd));
     }
   }
 }; 
