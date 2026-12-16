@@ -1,4 +1,4 @@
-import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
 import { executeCommand, formatCommandError, formatResult } from "../utils/command.js";
 import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
@@ -21,7 +21,7 @@ function validateParams(args: unknown): DetectionShowParams {
   return params as DetectionShowParams;
 }
 
-export const tool: Tool = {
+export const tool: PowerpipeTool = {
   name: "powerpipe_detection_show",
   description: "Displays detailed information about a specific security detection, including its implementation, severity, and remediation guidance. Use this to understand what security issues a detection looks for and how to fix them if found. Requires the detection's qualified name from detection list.",
   inputSchema: {

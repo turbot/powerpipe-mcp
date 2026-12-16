@@ -1,4 +1,4 @@
-import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
 import { executeCommand, formatCommandError, formatResult } from "../utils/command.js";
 import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
@@ -24,7 +24,7 @@ function parseMods(output: string): Mod[] {
   }));
 }
 
-export const tool: Tool = {
+export const tool: PowerpipeTool = {
   name: "powerpipe_mod_list",
   description: "List all available Powerpipe mods. Use this to discover which mods are installed and get their qualified names.",
   inputSchema: {

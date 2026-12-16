@@ -4,6 +4,7 @@ import { ConfigurationService } from "./services/config.js";
 import { Logger } from "./services/logger.js";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import type { ServerCapabilities } from "@modelcontextprotocol/sdk/types.js";
 import { setupTools, tools } from "./tools/index.js";
 import { setupPromptHandlers, promptCapabilities } from "./prompts/index.js";
 import { setupResourceHandlers, resources } from "./resources/index.js";
@@ -23,23 +24,29 @@ const packageJson = JSON.parse(readFileSync(join(__dirname, '..', 'package.json'
 const config = ConfigurationService.getInstance();
 config.parseCommandLineArgs(process.argv);
 
+// Server info sent to clients. Held in a variable because the SDK's `Implementation` type
+// no longer lists `vendor` and `homepage`; they are still sent, as before.
+const serverInfo = {
+  name: "powerpipe",
+  version: packageJson.version,
+  description: packageJson.description,
+  vendor: packageJson.author,
+  homepage: packageJson.homepage,
+};
+
+// Capabilities sent to clients. The server has always listed its tools, prompts and resources
+// here rather than the SDK's `{ listChanged?: boolean }` shape; the cast keeps that payload as it was.
+const capabilities = {
+  tools,
+  prompts: promptCapabilities.prompts,
+  resources,
+  resourceTemplates
+} as unknown as ServerCapabilities;
+
 // Create MCP server
 const server = new Server(
-  {
-    name: "powerpipe",
-    version: packageJson.version,
-    description: packageJson.description,
-    vendor: packageJson.author,
-    homepage: packageJson.homepage,
-  },
-  {
-    capabilities: {
-      tools,
-      prompts: promptCapabilities.prompts,
-      resources,
-      resourceTemplates
-    }
-  }
+  serverInfo,
+  { capabilities }
 );
 
 // Set up handlers

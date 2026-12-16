@@ -1,4 +1,4 @@
-import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
 import { executeCommand, formatResult } from "../utils/command.js";
 import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
@@ -22,7 +22,7 @@ function validateParams(args: unknown): BenchmarkRunParams {
   return params as BenchmarkRunParams;
 }
 
-export const tool: Tool = {
+export const tool: PowerpipeTool = {
   name: "powerpipe_benchmark_run",
   description: "Executes all controls in a compliance benchmark to evaluate your infrastructure against the framework's requirements. Each control will run its associated queries and report compliance status. Use benchmark show first to understand what will be evaluated.",
   inputSchema: {

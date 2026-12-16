@@ -2,6 +2,10 @@
   "name": "@turbot/powerpipe-mcp",
   "version": "0.1.0",
   "description": "Powerpipe MCP server to run benchmarks, detections and controls using AI.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/turbot/powerpipe-mcp.git"
+  },
   "license": "Apache-2.0",
   "author": "Turbot HQ, Inc",
   "homepage": "https://github.com/turbot/powerpipe-mcp",
@@ -17,12 +21,12 @@
     "build": "tsc && shx chmod +x dist/index.js",
     "clean": "rm -rf dist",
     "prepare": "npm run build",
-    "prepublishOnly": "npm run clean && npm run build",
     "watch": "tsc --watch",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test test/server.test.mjs"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22"
   },
   "publishConfig": {
     "access": "public"
@@ -37,13 +41,13 @@
     "turbot-pipes"
   ],
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.8.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@types/ajv": "^0.0.5",
     "ajv": "^8.17.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
-    "shx": "^0.3.4",
+    "shx": "^0.4.0",
     "typescript": "^5.6.2"
   }
 }

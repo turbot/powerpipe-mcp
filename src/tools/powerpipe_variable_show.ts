@@ -1,4 +1,4 @@
-import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
 import { executeCommand, formatCommandError, formatResult } from "../utils/command.js";
 import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
@@ -21,7 +21,7 @@ function validateParams(args: unknown): VariableShowParams {
   return params as VariableShowParams;
 }
 
-export const tool: Tool = {
+export const tool: PowerpipeTool = {
   name: "powerpipe_variable_show",
   description: "Displays detailed information about a specific configuration variable, including its type, default value, and documentation. Use this to understand how to customize compliance checks for your environment.",
   inputSchema: {

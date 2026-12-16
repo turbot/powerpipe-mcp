@@ -1,4 +1,4 @@
-import type { Tool } from "@modelcontextprotocol/sdk/types.js";
+import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
 import { executeCommand, formatResult } from "../utils/command.js";
 import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
@@ -22,7 +22,7 @@ function validateParams(args: unknown): DashboardRunParams {
   return params as DashboardRunParams;
 }
 
-export const tool: Tool = {
+export const tool: PowerpipeTool = {
   name: "powerpipe_dashboard_run",
   description: "Executes a dashboard to get a JSON snapshot of your compliance and security status. Use dashboard show first to understand what will be included.",
   inputSchema: {
