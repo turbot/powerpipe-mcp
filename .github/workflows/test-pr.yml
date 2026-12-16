@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 jobs:
-  # Node 22 is the oldest Node.js line still maintained, the floor package.json states, and the one the release
+  # Node 22 is the oldest Node.js line still maintained, and the one the release
   # build uses. Node 26 is the newest LTS line. `npm test` is the test the release candidate runs:
   # it serves the real tool handlers in-process and runs no powerpipe CLI.
   build:
