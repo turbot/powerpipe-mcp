@@ -16,10 +16,15 @@ permissions:
   contents: read
 
 jobs:
-  # The release build uses Node 22, so this does too. `npm test` is the test the release candidate runs:
+  # Node 22 is the oldest Node.js line still maintained, and the one the release
+  # build uses. Node 26 is the newest LTS line. `npm test` is the test the release candidate runs:
   # it serves the real tool handlers in-process and runs no powerpipe CLI.
   build:
-    name: build and test
+    name: build and test (Node ${{ matrix.node }})
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 26]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -28,7 +33,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm run build
       - run: npm test
