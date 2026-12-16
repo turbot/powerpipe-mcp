@@ -14,7 +14,7 @@ Works with your local [Powerpipe](https://powerpipe.io/downloads) installation, 
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v16 or higher (includes `npx`)
+- [Node.js](https://nodejs.org/) v20 or higher (includes `npx`)
 - [Powerpipe](https://powerpipe.io/downloads) installed and configured
 - A directory containing your Powerpipe mod files (required)
 
