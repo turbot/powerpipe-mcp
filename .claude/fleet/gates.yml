@@ -6,10 +6,11 @@
 # The repo is one TypeScript package (src/**) built with tsc into dist/. Each check below
 # passed on a clean checkout after `npm ci`.
 #
+# The tests (test/*.test.mjs, node:test) never run the real `powerpipe` CLI. Some call
+# the tools in process, and test/stdio.test.mjs starts the built server with a fake
+# `powerpipe` first on PATH, which records its arguments and runs nothing else.
+#
 # Left out, and why:
-# - No test check: package.json has no `test` script and the repo has no test files yet.
-#   A code change owes a test (show: [test]), so the first one brings a runner; add its
-#   check here then.
 # - No lint check: the repo has no lint script or linter config.
 # - No smoke run of the server: every tool shells out to the `powerpipe` CLI, which runs
 #   queries through the machine's own database connections, and one tool reads docs from
@@ -25,15 +26,16 @@ never_run:
 checks:
   typecheck: {run: "npx tsc --noEmit", cost: 1, inputs: ["src/**", "tsconfig.json"]}
   build:     {run: "npm run build", cost: 1, inputs: ["src/**", "tsconfig.json"]}   # tsc into dist/, then marks dist/index.js executable
+  test:      {run: "npm test", cost: 1, inputs: ["src/**", "test/**", "tsconfig.json", "package.json", "package-lock.json"]}   # builds, then runs test/*.test.mjs
 
 kinds:
   code:
-    paths: ["src/**"]
-    checks: [typecheck, build]
+    paths: ["src/**", "test/**"]
+    checks: [typecheck, build, test]
     show: [test]         # a test for the change, happy and unhappy path
   config:
     paths: ["package.json", "package-lock.json", "tsconfig.json"]
-    checks: [typecheck, build]
+    checks: [typecheck, build, test]
     show: [output]       # the build's output at the new dependencies or compiler settings
   docs:
     paths: ["**/*.md", "LICENSE", ".gitignore", ".claude/**"]

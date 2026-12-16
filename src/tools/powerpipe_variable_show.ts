@@ -1,7 +1,7 @@
 import type { PowerpipeTool } from "../types/index.js";
 import { ConfigurationService } from "../services/config.js";
-import { executeCommand, formatCommandError, formatResult } from "../utils/command.js";
-import { buildPowerpipeCommand, getPowerpipeEnv } from "../utils/powerpipe.js";
+import { executeCommand, formatCommand, formatCommandError, formatResult } from "../utils/command.js";
+import { buildPowerpipeCommand, getPowerpipeEnv, QUALIFIED_NAME_PATTERN } from "../utils/powerpipe.js";
 import { logger } from "../services/logger.js";
 
 interface VariableShowParams {
@@ -29,6 +29,7 @@ export const tool: PowerpipeTool = {
     properties: {
       qualified_name: {
         type: "string",
+        pattern: QUALIFIED_NAME_PATTERN,
         description: "The qualified name of the variable to show details for"
       }
     },
@@ -39,15 +40,15 @@ export const tool: PowerpipeTool = {
     const params = validateParams(args);
     const config = ConfigurationService.getInstance();
     const modDirectory = config.getModLocation();
-    const cmd = buildPowerpipeCommand(`variable show ${params.qualified_name}`, modDirectory, { output: 'json' });
+    const cmd = buildPowerpipeCommand(['variable', 'show'], modDirectory, { output: 'json', qualifiedName: params.qualified_name });
     const env = getPowerpipeEnv(modDirectory);
 
     try {
       const output = executeCommand(cmd, { env });
       const variable = JSON.parse(output);
-      return formatResult({ variable }, cmd);
+      return formatResult({ variable }, formatCommand(cmd));
     } catch (error) {
-      return formatCommandError(error, cmd);
+      return formatCommandError(error, formatCommand(cmd));
     }
   }
 }; 

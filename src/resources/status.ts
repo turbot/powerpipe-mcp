@@ -22,7 +22,7 @@ export async function handleStatusResource(uri: string): Promise<ResourceRespons
   }
   
   try {
-    const cmd = buildPowerpipeCommand('--version', '');
+    const cmd = buildPowerpipeCommand(['--version'], '');
     const output = executeCommand(cmd);
     
     // Version output is not JSON, so we need to parse it manually
