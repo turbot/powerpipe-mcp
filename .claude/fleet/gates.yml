@@ -40,6 +40,9 @@ kinds:
   docs:
     paths: ["**/*.md", "LICENSE", ".gitignore", ".claude/**"]
     show: [none]
+  ci:
+    paths: [".github/**"]   # workflows and the release config: GitHub's own CI runs them, and nothing here builds from them
+    show: [none]
   other:                 # a new top-level path no kind claims still owes the build
     checks: [typecheck, build]
     show: [output]
