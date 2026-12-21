@@ -2,7 +2,7 @@
 
 This file says what `@turbot/powerpipe-mcp` protects, who can reach it, where the trust boundaries are and which control holds each one. Each control below names the code that implements it, so a change to that code is a change to this file.
 
-The server is a local process. An MCP client (an AI assistant) starts it over stdio and calls its tools on behalf of a model. Every tool except the docs lookup runs the user's `powerpipe` CLI against a mod directory the user named on the command line.
+The server is a local process. An MCP client (an AI assistant) starts it over stdio and calls its tools on behalf of a model. Every tool except the docs lookup and the mod-location tool runs the user's `powerpipe` CLI against a mod directory the user named on the command line. The mod-location tool only checks that a path is a directory.
 
 ## Assets
 
@@ -35,7 +35,7 @@ Left open: the pattern check lives in the dispatcher. A handler called directly,
 
 ### 2. The mod location
 
-The mod directory comes from the first command-line argument, from `POWERPIPE_MCP_MOD_LOCATION` or `POWERPIPE_MOD_LOCATION`, or from the model through `powerpipe_mod_location`.
+The mod directory comes from the required first command-line argument (the server exits without it, and the argument replaces any `POWERPIPE_MCP_MOD_LOCATION` or `POWERPIPE_MOD_LOCATION` value), and later from the model through `powerpipe_mod_location`.
 
 - `ConfigurationService.setModLocation` (`src/services/config.ts`) resolves the path with `path.resolve` and accepts it only if it exists and is a directory.
 - The path reaches the CLI as one argument after `--mod-location`, and as one environment variable. It is never joined into a string that a shell reads.
@@ -64,11 +64,11 @@ Left open: the text is read from the `main` branch of the docs repository, not a
 
 The release builds the npm package and publishes it, so it holds the secrets in the assets above.
 
-- `.github/workflows/shipyard-release.yml` passes the four release secrets only to the shared router workflow (`turbot/shipyard-workflows`), pinned to its `v0` tag, and the workflow's own permissions start from `permissions: {}`.
+- `.github/workflows/shipyard-release.yml` passes the four release secrets only to the shared router workflow (`turbot/shipyard-workflows`), at its `v0` tag, and the workflow's own permissions start from `permissions: {}`.
 - `.github/workflows/shipyard-pr.yml` runs on `pull_request_target` and passes no secrets. It calls the shared workflow with the permissions listed in the file. The intent of that workflow is to read the base commit, never the head of the pull request, so code from a fork does not run with those permissions. That is set in the shared workflow, which this repository cannot show: change the shared workflow's checkout and this boundary changes with it.
 - `.github/workflows/test-pr.yml`, the test that a pull request must pass, runs on `pull_request` with `contents: read` and no secrets, and its checkout keeps no credentials (`persist-credentials: false`).
 - npm publishing uses trusted publishing from the `release` environment, so there is no npm token to steal.
-- The actions the repository itself uses are pinned to a commit.
+- The third-party actions in `test-pr.yml` are pinned to a commit. The shared workflows are called at the moving `v0` tag, so the repository trusts whoever can move that tag in `turbot/shipyard-workflows`.
 
 ## What is out of scope
 
